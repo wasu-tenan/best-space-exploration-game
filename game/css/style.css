@@ -1,0 +1,83 @@
+/* Vesper Reach — cockpit interface. Dark starfield panels, amber accents. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #050914; }
+body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #dfe8ff; }
+#app { position: relative; width: 100vw; height: 100vh; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+.panel {
+  position: absolute;
+  background: rgba(8, 14, 32, 0.78);
+  border: 1px solid rgba(140, 175, 255, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  backdrop-filter: blur(2px);
+}
+.panel-title { font-size: 11px; letter-spacing: 2px; color: #8ab4ff; margin-bottom: 6px; }
+
+#hud-top-left { top: 12px; left: 12px; width: 250px; }
+.hud-row { font-size: 14px; font-weight: 600; letter-spacing: 0.5px; margin: 2px 0; }
+.bar { height: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 5px; overflow: hidden; margin: 3px 0 7px; }
+.bar .fill { height: 100%; transition: width 0.2s linear; }
+.fill.fuel { background: linear-gradient(90deg, #ffb347, #ff7a3c); }
+.fill.supplies { background: linear-gradient(90deg, #5ac98a, #2e8a5a); }
+.fill.low { background: linear-gradient(90deg, #ff5a5a, #c22); }
+
+#hud-top-right { top: 12px; right: 12px; width: 290px; }
+#objectives { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.5; }
+#objectives li.done { color: #8affb0; text-decoration: line-through; }
+#dock-status { margin-top: 8px; font-size: 13px; font-weight: 700; color: #8affb0; }
+
+#hud-log { left: 12px; bottom: 44px; width: 380px; max-height: 210px; overflow: hidden; }
+#log-list { list-style: none; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.45; }
+#log-list li { margin-bottom: 3px; }
+#log-list li.discovery { color: #ffd24b; }
+#log-list li.alarm { color: #ff8a8a; }
+.log-sol { color: #8ab4ff; font-weight: 700; }
+
+#banner {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+  text-align: center; background: rgba(8, 14, 32, 0.88);
+  border: 1px solid #ffd24b; border-radius: 8px; padding: 12px 26px;
+  box-shadow: 0 0 24px rgba(255, 210, 75, 0.35);
+}
+#banner.pop { animation: banner-pop 0.45s ease-out; }
+@keyframes banner-pop { from { transform: translateX(-50%) scale(0.85); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+#banner-title { font-size: 20px; font-weight: 800; letter-spacing: 1px; color: #ffd24b; }
+#banner-sub { font-size: 13px; color: #dfe8ff; margin-top: 3px; }
+
+#hint {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  font-size: 13px; color: #cfe3ff; background: rgba(8, 14, 32, 0.7);
+  padding: 6px 14px; border-radius: 6px; white-space: nowrap;
+}
+#chart-hint {
+  position: absolute; top: 44px; left: 50%; transform: translateX(-50%);
+  font-size: 13px; color: #ffd24b; background: rgba(8, 14, 32, 0.7);
+  padding: 5px 12px; border-radius: 6px;
+}
+#hud-buttons { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; }
+button {
+  background: rgba(20, 32, 64, 0.9); color: #dfe8ff; border: 1px solid rgba(140, 175, 255, 0.5);
+  border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+button:hover { background: rgba(40, 60, 110, 0.95); border-color: #ffd24b; }
+button.big { font-size: 16px; padding: 12px 26px; background: #ffb347; color: #1a1206; border: none; }
+button.big:hover { background: #ffd24b; }
+
+.screen {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 7, 16, 0.72); z-index: 10;
+}
+.screen-card {
+  max-width: 620px; margin: 20px; padding: 32px 36px; text-align: center;
+  background: rgba(10, 17, 38, 0.95); border: 1px solid rgba(140, 175, 255, 0.4); border-radius: 12px;
+}
+.screen-card h1 { margin: 0; font-size: 44px; letter-spacing: 6px; color: #ffd24b; }
+.screen-card h2 { margin: 4px 0 14px; font-size: 18px; letter-spacing: 3px; color: #8ab4ff; font-weight: 600; }
+.screen-card p { font-size: 15px; line-height: 1.55; color: #dfe8ff; }
+.screen-card .controls { font-size: 13.5px; background: rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 10px; margin: 16px 0; }
+.screen-card .controls p { margin: 4px 0; font-size: 13.5px; }
+.screen-card button { margin: 6px 4px 0; }
+#complete-stats, #failed-reason { font-weight: 700; color: #ffd24b; }
+.hidden { display: none !important; }
