@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper Reach — Chart of the Lost Beacon</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div id="hud-top-left" class="panel">
+    <div class="hud-row"><span id="fuel-text">FUEL 100%</span></div>
+    <div class="bar"><div id="fuel-bar" class="fill fuel"></div></div>
+    <div class="hud-row"><span id="supplies-text">SUPPLIES 100%</span></div>
+    <div class="bar"><div id="supplies-bar" class="fill supplies"></div></div>
+    <div class="hud-row"><span id="ore-text">ORE 12 · FRAGMENTS 0/2</span></div>
+    <div class="hud-row"><span id="sol-text">SOL 1 · 00:00</span></div>
+  </div>
+
+  <div id="hud-top-right" class="panel">
+    <div class="panel-title">OBJECTIVES</div>
+    <ul id="objectives"></ul>
+    <div id="dock-status" class="hidden"></div>
+  </div>
+
+  <div id="hud-log" class="panel">
+    <div class="panel-title">SHIP'S LOG</div>
+    <ul id="log-list"></ul>
+  </div>
+
+  <div id="banner" class="hidden">
+    <div id="banner-title"></div>
+    <div id="banner-sub"></div>
+  </div>
+
+  <div id="chart-hint" class="hidden">STAR CHART — click a body to set course · M to close</div>
+  <div id="hint">Click a planet to fly to it — Space scans in range. M for star chart, P to pause.</div>
+
+  <div id="hud-buttons">
+    <button id="btn-chart" type="button">STAR CHART (M)</button>
+    <button id="btn-mute" type="button">SOUND ON</button>
+  </div>
+
+  <div id="screen-title" class="screen">
+    <div class="screen-card">
+      <h1>VESPER REACH</h1>
+      <h2>Chart of the Lost Beacon</h2>
+      <p>Sixty years ago the survey beacon of the Veyr Reach went silent. You are the pilot of the skiff <em>Kestrel’s Dart</em>, launched from Waystation Kestrel with one job: chart all six worlds of the Reach, follow the derelicts and the signal fragments, and bring the lost beacon home.</p>
+      <p>Fuel burns on every thrust. Supplies run down with every sol. Dock at the waystation to refuel and restock — ore pays the bill.</p>
+      <div class="controls">
+        <p><strong>WASD / arrows</strong> — thrust &nbsp;·&nbsp; <strong>Click</strong> — set course / fly to a body</p>
+        <p><strong>Space</strong> — scan in range &nbsp;·&nbsp; <strong>E</strong> — mine an ore node &nbsp;·&nbsp; <strong>M</strong> — star chart &nbsp;·&nbsp; <strong>P</strong> — pause &nbsp;·&nbsp; <strong>R</strong> — restart</p>
+      </div>
+      <button id="btn-start" type="button" class="big">LAUNCH EXPEDITION</button>
+    </div>
+  </div>
+
+  <div id="screen-pause" class="screen hidden">
+    <div class="screen-card">
+      <h1>PAUSED</h1>
+      <p>The Dart holds position, engines idle, the Reach waiting.</p>
+      <button id="btn-resume" type="button" class="big">RESUME</button>
+      <button id="btn-restart-pause" type="button">RESTART EXPEDITION</button>
+    </div>
+  </div>
+
+  <div id="screen-complete" class="screen hidden">
+    <div class="screen-card">
+      <h1>BEACON FOUND</h1>
+      <h2>Mission complete</h2>
+      <p>The lost beacon burns again over the Veyr Reach. Kestrel’s Dart turns for home with a full chart and a story worth telling.</p>
+      <p id="complete-stats"></p>
+      <button id="btn-restart-complete" type="button" class="big">FLY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="screen-failed" class="screen hidden">
+    <div class="screen-card">
+      <h1>EXPEDITION LOST</h1>
+      <p id="failed-reason"></p>
+      <p>The Reach keeps its silence a little longer.</p>
+      <button id="btn-restart-failed" type="button" class="big">TRY AGAIN</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/rng.js"></script>
+<script src="js/system.js"></script>
+<script src="js/ship.js"></script>
+<script src="js/scan.js"></script>
+<script src="js/log.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
